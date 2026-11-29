@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light mode palette aligned with NEXORA Light UI */
+    --color-primary: #0B46B8;
+    --color-primary-dark: #09399A;
+    --color-primary-foreground: #FFFFFF;
+    --color-nav-active-bg: #EFF6FF;
+    --color-nav-active-text: #0B46B8;
+    --color-background: #F8FAFC;
+    --color-surface: #FFFFFF;
+    --color-surface-secondary: #F1F5F9;
+    --color-sidebar: #FFFFFF;
+    --color-card: #FFFFFF;
+    --color-card-secondary: #F8FAFC;
+    --color-text-primary: #0F172A;
+    --color-text-secondary: #64748B;
+    --color-border: #E2E8F0;
+    --color-cyan: #0EA5E9;
+    --color-success: #10B981;
+    --color-warning: #F59E0B;
+    --color-error: #EF4444;
+    --color-input-bg: #FFFFFF;
+    --color-hover: #F1F5F9;
+  }
+
+  .dark {
+    /* Dark mode palette aligned with NEXORA Dark UI */
+    --color-primary: #B4C6FC;
+    --color-primary-dark: #9BB2FA;
+    --color-primary-foreground: #0B0D14;
+    --color-nav-active-bg: #1E3A8A;
+    --color-nav-active-text: #FFFFFF;
+    --color-background: #0B0D14;
+    --color-surface: #111420;
+    --color-surface-secondary: #171B2B;
+    --color-sidebar: #111420;
+    --color-card: #121521;
+    --color-card-secondary: #181C2C;
+    --color-text-primary: #F8FAFC;
+    --color-text-secondary: #94A3B8;
+    --color-border: #1F2437;
+    --color-cyan: #38BDF8;
+    --color-success: #10B981;
+    --color-warning: #F59E0B;
+    --color-error: #EF4444;
+    --color-input-bg: #0F121D;
+    --color-hover: #1B2033;
+  }
+
+  * {
+    @apply border-[var(--color-border)];
+  }
+
+  body {
+    @apply bg-[var(--color-background)] text-[var(--color-text-primary)] font-['Inter',sans-serif] antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-[var(--color-border)] rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-[var(--color-text-secondary)];
+  }
+}
+
+@layer components {
+  .nexora-auth-backdrop {
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(circle at 0% 0%, rgba(56, 189, 248, 0.09), transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(124, 58, 237, 0.08), transparent 42%);
+  }
+
+  .dark .nexora-auth-backdrop {
+    background-color: var(--color-background);
+    background-image:
+      radial-gradient(circle at 0% 0%, rgba(30, 58, 138, 0.24), transparent 44%),
+      radial-gradient(circle at 100% 0%, rgba(109, 40, 217, 0.16), transparent 42%);
+  }
+
+  .nexora-card {
+    @apply bg-[var(--color-card)] rounded-2xl border border-[var(--color-border)] p-5;
+    transition: all 0.2s ease;
+  }
+  .nexora-card:hover {
+    border-color: rgba(11, 70, 184, 0.25);
+  }
+  .dark .nexora-card:hover {
+    border-color: rgba(180, 198, 252, 0.22);
+  }
+
+  .nexora-btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+    @apply font-semibold py-2.5 px-5 rounded-xl transition-all duration-200;
+  }
+  .nexora-btn-primary:hover {
+    background-color: var(--color-primary-dark);
+  }
+
+  .nexora-input {
+    @apply bg-[var(--color-input-bg)] border border-[var(--color-border)] rounded-xl px-4 py-2.5 text-[var(--color-text-primary)] placeholder-[var(--color-text-secondary)] focus:outline-none focus:border-[var(--color-primary)] transition-all duration-200 w-full;
+  }
+  .nexora-input:focus {
+    box-shadow: 0 0 0 2px rgba(11, 70, 184, 0.18);
+  }
+  .dark .nexora-input:focus {
+    box-shadow: 0 0 0 2px rgba(180, 198, 252, 0.2);
+  }
+
+  .nexora-sidebar-item {
+    @apply flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] hover:bg-[var(--color-hover)] transition-all duration-200 cursor-pointer;
+  }
+  .nexora-sidebar-item.active {
+    background-color: var(--color-nav-active-bg);
+    color: var(--color-nav-active-text);
+  }
+
+  .nexora-badge {
+    @apply px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .nexora-badge-success {
+    @apply bg-emerald-500/15 text-emerald-500;
+  }
+  .nexora-badge-warning {
+    @apply bg-amber-500/15 text-amber-500;
+  }
+  .nexora-badge-error {
+    @apply bg-red-500/15 text-red-500;
+  }
+  .nexora-badge-info {
+    @apply bg-sky-500/15 text-sky-500;
+  }
+
+  .glass-effect {
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .gradient-purple {
+    background: linear-gradient(135deg, #0B46B8, #7C3AED);
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #0EA5E9, #7C3AED);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 24px rgba(124, 58, 237, 0.28), 0 0 48px rgba(14, 165, 233, 0.15);
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+  }
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out forwards;
+  }
+  .animate-slide-in-right {
+    animation: slideInRight 0.3s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
